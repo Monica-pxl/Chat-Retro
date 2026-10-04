@@ -68,7 +68,7 @@ export const getMensajesSala = async (req: Request, res: Response) => {
 
     const mensajes = await prisma.mensajeSala.findMany({
       where: { salaId: id },
-      orderBy: { fecha_creacion: "asc" },
+      orderBy: [{ fecha_creacion: "desc" }, { id: "desc" }],
       take: 50,
       select: {
         id: true,
@@ -85,7 +85,7 @@ export const getMensajesSala = async (req: Request, res: Response) => {
       },
     });
 
-    return res.json(mensajes);
+    return res.json(mensajes.reverse());
   } catch {
     return res.status(500).json({ error: "Error al obtener los mensajes" });
   }

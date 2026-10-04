@@ -1,6 +1,6 @@
 import { Request, Response } from "express";
 import { PrismaClient } from "@prisma/client";
-import { emitToUser, getIo } from "../helpers/socketStore";
+import { disconnectUserSockets, emitToUser, getIo } from "../helpers/socketStore";
 import { getOnlineUserIds } from "../helpers/socketStore";
 import { isScheduledRoom } from "../helpers/roomAvailability";
 
@@ -94,6 +94,7 @@ export const updateEstadoCuenta = async (req: Request, res: Response) => {
         type: "baneada",
         message: "Tu cuenta ha sido baneada por un administrador.",
       });
+      disconnectUserSockets(targetId);
     } else if (updated.estado_cuenta === 'suspendida') {
       emitToUser(targetId, "admin-action", {
         type: "suspendida",

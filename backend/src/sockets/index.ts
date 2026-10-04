@@ -55,16 +55,38 @@ async function emitRoomUsers(io: Server, roomId: number, roomName: string) {
 export const socketHandler = (io: Server) => {
 
   io.use((socket: AuthSocket, next) => {
+    const token = socket.handshake.auth.token;
+    // Los invitados pueden conectarse para consultar salas en solo lectura.
+    if (!token) return next();
+
+    let userId: number;
     try {
-      const token = socket.handshake.auth.token;
-      // 🔥 Sin token = invitado: puede unirse a salas en solo lectura (necesario para que el cierre de salas y los mensajes se actualicen en tiempo real sin estar logueado)
-      if (!token) return next();
-      const decoded = jwt.verify(token, JWT_SECRET);
-      socket.user = decoded;
-      next();
+      const payload = jwt.verify(token, JWT_SECRET);
+      if (
+        typeof payload === "string" ||
+        typeof payload.userId !== "number" ||
+        !Number.isInteger(payload.userId)
+      ) {
+        return next(new Error("Token inválido"));
+      }
+      userId = payload.userId;
+      socket.user = payload;
     } catch {
       return next(new Error("Token inválido"));
     }
+
+    prisma.user.findUnique({
+      where: { id: userId },
+      select: { estado_cuenta: true },
+    }).then((user) => {
+      if (!user || user.estado_cuenta === "baneada") {
+        return next(new Error("Cuenta no disponible"));
+      }
+      next();
+    }).catch((error) => {
+      console.error("Error al verificar la cuenta para Socket.IO:", error);
+      next(new Error("No se pudo autenticar la conexión"));
+    });
   });
 
   io.on("connection", (socket: AuthSocket) => {
@@ -114,9 +136,9 @@ export const socketHandler = (io: Server) => {
       try {
         if (userId) {
           const user = await prisma.user.findUnique({ where: { id: userId } });
-          if (user?.estado_cuenta === 'suspendida') {
+          if (user?.estado_cuenta !== "activa") {
             socket.emit("room-error", {
-              message: "Cuenta suspendida. No puedes unirte a salas.",
+              message: "Tu cuenta no está activa. No puedes unirte a salas.",
             });
             return;
           }
@@ -176,8 +198,8 @@ export const socketHandler = (io: Server) => {
       }
 
       const sender = await prisma.user.findUnique({ where: { id: senderUserId } });
-      if (sender?.estado_cuenta === 'suspendida') {
-        socket.emit("room-error", { message: "Cuenta suspendida. No puedes enviar mensajes." });
+      if (sender?.estado_cuenta !== "activa") {
+        socket.emit("room-error", { message: "Tu cuenta no está activa. No puedes enviar mensajes." });
         return;
       }
 
@@ -237,8 +259,8 @@ export const socketHandler = (io: Server) => {
       const tipoValido = (tipo === "imagen" || tipo === "gif" || tipo === "audio") ? tipo : "texto";
 
       const emisor = await prisma.user.findUnique({ where: { id: emisorId } });
-      if (emisor?.estado_cuenta === 'suspendida') {
-        socket.emit("private-message-error", { message: "Cuenta suspendida. No puedes enviar mensajes." });
+      if (emisor?.estado_cuenta !== "activa") {
+        socket.emit("private-message-error", { message: "Tu cuenta no está activa. No puedes enviar mensajes." });
         return;
       }
 

@@ -38,6 +38,14 @@ export const emitToUser = (userId: number, event: string, data: unknown): void =
   }
 };
 
+export const disconnectUserSockets = (userId: number): void => {
+  const sockets = _onlineUsers.get(userId);
+  if (!sockets || !_io) return;
+  for (const socketId of sockets) {
+    _io.sockets.sockets.get(socketId)?.disconnect(true);
+  }
+};
+
 export const removeUserSockets = (userId: number): void => {
   _onlineUsers.delete(userId);
 };
