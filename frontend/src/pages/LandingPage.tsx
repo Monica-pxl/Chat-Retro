@@ -15,40 +15,44 @@ interface Feature {
 const features: Feature[] = [
   {
     icon: 'bi-calendar2-range',
-    title: 'Salas por Era',
-    desc: 'Entra a salas temáticas organizadas por año, desde 1990 hasta 2009. Revive la atmósfera de cada época del internet.',
+    title: 'Un año, una sala',
+    desc: 'Recorre las salas de 1990 a 2009 y encuentra la década que más va contigo.',
     tag: '1990 – 2009',
     accent: 'var(--accent-cyan)',
   },
   {
     icon: 'bi-chat-dots',
-    title: 'Chats Privados',
-    desc: 'Envía mensajes directos a cualquier usuario. Conversaciones en tiempo real con el estilo de los mensajeros clásicos.',
-    tag: 'Tiempo real',
+    title: 'Conversaciones en vivo',
+    desc: 'Habla con otras personas en salas públicas y sigue la conversación al instante.',
+    tag: 'Chat en tiempo real',
     accent: 'var(--accent-pink)',
   },
   {
-    icon: 'bi-person-check',
-    title: 'Sistema de Amigos',
-    desc: 'Agrega contactos, acepta solicitudes y mantén tu propia lista de amigos al estilo de MSN Messenger.',
-    tag: 'Lista de contactos',
+    icon: 'bi-chat-heart',
+    title: 'Mensajes privados',
+    desc: 'Continúa la conversación en privado y comparte fotos.',
+    tag: 'Conversaciones 1 a 1',
     accent: 'var(--accent-purple)',
   },
-];
-
-const specialFeatures: Feature[] = [
   {
-    icon: 'bi-images',
-    title: 'Multimedia',
-    desc: 'Comparte imágenes, GIFs y audios en tus chats privados. Dale vida a tus conversaciones.',
-    tag: 'Imágenes · GIFs · Audio',
+    icon: 'bi-people',
+    title: 'Haz nuevos amigos',
+    desc: 'Envía y acepta solicitudes para tener tus contactos a mano.',
+    tag: 'Solicitudes y contactos',
     accent: 'var(--accent-yellow)',
   },
   {
-    icon: 'bi-star',
-    title: 'Salas Especiales',
-    desc: 'Fiesta, Navidad... Salas temáticas disponibles en fechas y horarios concretos.',
-    tag: 'Eventos · Temporales',
+    icon: 'bi-music-note-beamed',
+    title: 'Música de cada época',
+    desc: 'Algunas salas anuales tienen una selección musical inspirada en su año.',
+    tag: 'Dale al play',
+    accent: 'var(--accent-green)',
+  },
+  {
+    icon: 'bi-stars',
+    title: 'Salas especiales',
+    desc: 'Fiestas y salas de temporada que abren en fechas y horarios determinados.',
+    tag: 'Eventos temporales',
     accent: 'var(--accent-green)',
   },
 ];
@@ -80,18 +84,55 @@ export default function LandingPage(): JSX.Element {
       {/* ── Hero ── */}
       <section className="rs-hero">
         <div className="rs-hero__content">
-          <span className="rs-hero__badge">✦ 1990 — 2009</span>
+          <span className="rs-hero__badge"><span className="rs-hero__badge-dot" /> Una comunidad con espíritu retro</span>
           <h1 className="rs-hero__title">
             <span className="glitch-text" data-text="RetroChat">RetroChat</span>
           </h1>
           <p className="rs-hero__sub">
-            Revive la estética, cultura y entretenimiento del internet de los 90 y 2000
+            Salas, música y conversaciones inspiradas en el internet que nos unió.
+            Elige un año y vuelve a entrar.
           </p>
           <div className="rs-hero__actions">
             <button className="rs-btn rs-btn--hero rs-btn--primary" onClick={() => navigate('/salas')}>
-              <i className="bi bi-door-open" /> <span>Explorar salas</span>
+              <i className="bi bi-door-open" /> <span>Explorar las salas</span>
+              <i className="bi bi-arrow-up-right rs-hero__action-arrow" />
             </button>
+            <span className="rs-hero__hint"><i className="bi bi-calendar3" /> De 1990 a 2009</span>
           </div>
+        </div>
+        <div className="rs-hero__visual" aria-hidden="true">
+          <div className="rs-hero__orbit rs-hero__orbit--outer" />
+          <div className="rs-hero__orbit rs-hero__orbit--inner" />
+          <div className="rs-retro-window">
+            <div className="rs-retro-window__bar">
+              <span className="rs-retro-window__lights"><i /><i /><i /></span>
+              <span>retrochat.exe</span>
+              <i className="bi bi-three-dots" />
+            </div>
+            <div className="rs-retro-window__body">
+              <div className="rs-retro-window__room">
+                <span className="rs-retro-window__room-icon"><i className="bi bi-disc-fill" /></span>
+                <span><small>SALA DESTACADA</small><strong>Los 90</strong></span>
+                <span className="rs-retro-window__live"><i /> EN VIVO</span>
+              </div>
+              <div className="rs-retro-window__divider" />
+              <div className="rs-retro-window__message">
+                <span className="rs-retro-window__avatar rs-retro-window__avatar--pink">M</span>
+                <span><strong>Marina</strong><small>¿Alguien más echaba de menos esto?</small></span>
+                <small className="rs-retro-window__time">ahora</small>
+              </div>
+              <div className="rs-retro-window__message">
+                <span className="rs-retro-window__avatar rs-retro-window__avatar--cyan">J</span>
+                <span><strong>javi_94</strong><small>Yo ya estoy en mi época favorita ✦</small></span>
+                <small className="rs-retro-window__time">ahora</small>
+              </div>
+              <div className="rs-retro-window__composer">
+                <span>Escribe un mensaje...</span><i className="bi bi-send-fill" />
+              </div>
+            </div>
+          </div>
+          <span className="rs-hero__sticker rs-hero__sticker--top">DIAL-UP<br />FEELING</span>
+          <span className="rs-hero__sticker rs-hero__sticker--bottom"><i className="bi bi-heart-fill" /> hecho para recordar</span>
         </div>
       </section>
 
@@ -103,7 +144,7 @@ export default function LandingPage(): JSX.Element {
             <span className="rs-stat__label">Salas por año</span>
           </div>
           <div className="rs-stat">
-            <span className="rs-stat__number">6</span>
+            <span className="rs-stat__number">4</span>
             <span className="rs-stat__label">Salas especiales</span>
           </div>
           <div className="rs-stat">
@@ -114,37 +155,18 @@ export default function LandingPage(): JSX.Element {
       </section>
 
       {/* ── Features ── */}
-      <section className="rs-features">
+      <section className="rs-features" id="funciones">
         <div className="rs-features__header">
-          <span className="rs-features__label">✦ Características</span>
-          <h2>Todo lo que necesitas para viajar en el tiempo</h2>
+          <span className="rs-features__label">✦ Lo que puedes hacer</span>
+          <h2>El internet de antes.<br /><span>Las conexiones de ahora.</span></h2>
+          <p>Todo lo que necesitas para encontrar tu sitio en la conversación.</p>
         </div>
         <div className="rs-features__grid">
           {features.map((f, i) => (
             <div
               className="rs-feature-card"
-              key={i}
-              style={{ '--accent': f.accent } as React.CSSProperties}
-            >
-              <div className="rs-feature-card__glow" />
-              <div className="rs-feature-card__icon">
-                <i className={`bi ${f.icon}`} />
-              </div>
-              <h3>{f.title}</h3>
-              <p>{f.desc}</p>
-              <span className="rs-feature-card__tag">{f.tag}</span>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* ── Segunda fila de features ── */}
-      <section className="rs-features rs-features--secondary">
-        <div className="rs-features__grid">
-          {specialFeatures.map((f, i) => (
-            <div
-              className="rs-feature-card"
-              key={i}
+              key={f.title}
+              data-index={`0${i + 1}`}
               style={{ '--accent': f.accent } as React.CSSProperties}
             >
               <div className="rs-feature-card__glow" />
