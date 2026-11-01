@@ -1521,6 +1521,28 @@ body {
   color: var(--accent-purple);
 }
 
+.rs-hero__notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  max-width: 620px;
+  margin-top: 1.25rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid rgba(179, 136, 255, 0.2);
+  border-radius: 12px;
+  background: rgba(179, 136, 255, 0.07);
+  color: rgba(232, 233, 247, 0.72);
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+.rs-hero__notice i {
+  flex: 0 0 auto;
+  margin-top: 0.1rem;
+  color: var(--accent-cyan);
+  font-size: 1rem;
+}
+
 .rs-hero__visual {
   min-height: 430px;
   position: relative;

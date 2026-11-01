@@ -99,6 +99,10 @@ export default function LandingPage(): JSX.Element {
             </button>
             <span className="rs-hero__hint"><i className="bi bi-calendar3" /> De 1990 a 2009</span>
           </div>
+          <p className="rs-hero__notice">
+            <i className="bi bi-hourglass-split" aria-hidden="true" />
+            <span>La demo puede tardar unos segundos en cargar la primera vez. Es normal, el servidor está despertando. ¡Gracias por la paciencia!</span>
+          </p>
         </div>
         <div className="rs-hero__visual" aria-hidden="true">
           <div className="rs-hero__orbit rs-hero__orbit--outer" />
