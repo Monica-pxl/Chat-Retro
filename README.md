@@ -18,7 +18,7 @@ Las salas anuales abarcan de 1990 a 2009. También hay salas especiales de tempo
 - **Lenguaje:** TypeScript (compilado a JavaScript para su ejecución).
 - **Framework:** Express.js (v5).
 - **Comunicación en tiempo real:** Socket.IO (v4).
-- **Base de datos:** MySQL.
+- **Base de datos:** PostgreSQL.
 - **ORM:** Prisma (v5).
 - **Autenticación:** JWT y contraseñas cifradas con bcrypt.
 - **Imágenes:** Cloudinary y Multer.
@@ -36,7 +36,7 @@ Las salas anuales abarcan de 1990 a 2009. También hay salas especiales de tempo
 - **Control de versiones:** Git y GitHub.
 - **Frontend:** Vercel.
 - **Backend:** Render.
-- **Base de datos:** MySQL alojado en Aiven.
+- **Base de datos:** PostgreSQL alojado en Aiven.
 
 ---
 
@@ -72,7 +72,7 @@ Las salas anuales abarcan de 1990 a 2009. También hay salas especiales de tempo
 ### 4.1 Requisitos previos
 
 - **Node.js** y **npm**.
-- Una instancia de **MySQL** y su cadena de conexión.
+- Una instancia de **PostgreSQL** y su cadena de conexión.
 - Una cuenta de **Cloudinary** para habilitar la subida de imágenes y avatares.
 
 ### 4.2 Clonar el repositorio
@@ -138,7 +138,7 @@ Para generar las versiones de producción, ejecuta `npm run build` en `backend` 
 Crea `backend/.env`:
 
 ```env
-DATABASE_URL="mysql://USUARIO:CONTRASEÑA@HOST:3306/NOMBRE_BASE_DATOS?ssl-mode=REQUIRED"
+DATABASE_URL="postgresql://USUARIO:CONTRASEÑA@HOST:PUERTO/NOMBRE_BASE_DATOS?sslmode=require"
 JWT_SECRET="CLAVE_SECRETA_LARGA_Y_ALEATORIA"
 CLOUDINARY_CLOUD_NAME="NOMBRE_DE_CLOUDINARY"
 CLOUDINARY_API_KEY="API_KEY_DE_CLOUDINARY"
@@ -146,7 +146,7 @@ CLOUDINARY_API_SECRET="API_SECRET_DE_CLOUDINARY"
 PORT=3000
 ```
 
-- `DATABASE_URL`: conexión a MySQL.
+- `DATABASE_URL`: conexión a PostgreSQL.
 - `JWT_SECRET`: clave usada para firmar y validar los tokens.
 - `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY` y `CLOUDINARY_API_SECRET`: credenciales necesarias para subir imágenes.
 - `PORT`: puerto del servidor; es opcional en local y Render proporciona uno al desplegar.
@@ -177,7 +177,7 @@ En producción, `VITE_API_URL` debe apuntar a la URL pública del backend.
 
 - **Arquitectura cliente-servidor:** frontend React separado del backend Express, comunicados mediante API REST.
 - **Eventos en tiempo real:** Socket.IO gestiona mensajes, usuarios conectados y notificaciones sociales.
-- **Persistencia relacional:** MySQL y Prisma almacenan usuarios, salas, mensajes, chats privados y amistades.
+- **Persistencia relacional:** PostgreSQL y Prisma almacenan usuarios, salas, mensajes, chats privados y amistades.
 - **Permisos en el backend:** los endpoints protegidos comprueban la autenticación y, para las operaciones administrativas, el rol del usuario.
 - **Salas temporales:** las salas especiales aplican reglas de disponibilidad horaria definidas en el servidor.
 - **Gestión de imágenes:** las subidas se validan en el backend y se almacenan en Cloudinary.
@@ -188,7 +188,7 @@ En producción, `VITE_API_URL` debe apuntar a la URL pública del backend.
 
 - **Frontend:** aplicación React con páginas públicas, salas, mensajería, perfil y administración.
 - **Backend:** API REST y Socket.IO con autenticación, control de acceso y límites de peticiones.
-- **Base de datos:** esquema Prisma y migración inicial para MySQL.
+- **Base de datos:** esquema Prisma y migración inicial para PostgreSQL.
 - **Funcionalidades:** salas públicas anuales y especiales, mensajes en tiempo real, mensajes privados, imágenes, solicitudes de amistad y panel de administración.
 
 ---
@@ -200,7 +200,7 @@ La aplicación cuenta con configuración de despliegue para Vercel y Render:
 - **Frontend:** [https://chatretro-app.vercel.app](https://chatretro-app.vercel.app)
 - **Backend:** [https://chatretro-backend.onrender.com](https://chatretro-backend.onrender.com)
 - **Estado del backend:** [https://chatretro-backend.onrender.com/health](https://chatretro-backend.onrender.com/health)
-- **Base de datos:** Aiven (MySQL gestionado)
+- **Base de datos:** Aiven (PostgreSQL gestionado)
 - **Imágenes:** Cloudinary
 
 El funcionamiento de la demo depende de que el backend, la base de datos y las credenciales de Cloudinary estén disponibles.
