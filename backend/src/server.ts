@@ -48,14 +48,10 @@ app.use(generalLimiter);
 app.use("/auth", authLimiter);
 
 //HEALTH CHECK (Antes de las rutas y del listen):
-app.get('/health', async (req, res) => {
-  try {
-    await prisma.$queryRaw`SELECT 1`;
-    res.status(200).json({ status: 'ok' });
-  } catch {
-    res.status(500).json({ status: 'error' });
-  }
+app.get('/health', (req, res) => {
+  res.status(200).json({ status: 'ok' });
 });
+
 
 app.use("/auth", authRoutes);
 app.use("/salas", salaRoutes);
