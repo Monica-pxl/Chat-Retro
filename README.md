@@ -36,7 +36,7 @@ Las salas anuales abarcan de 1990 a 2009. También hay salas especiales de tempo
 - **Control de versiones:** Git y GitHub.
 - **Frontend:** Vercel.
 - **Backend:** Render.
-- **Base de datos:** PostgreSQL alojado en Aiven.
+- **Base de datos:** PostgreSQL alojado en Neon.
 
 ---
 
@@ -72,7 +72,7 @@ Las salas anuales abarcan de 1990 a 2009. También hay salas especiales de tempo
 ### 4.1 Requisitos previos
 
 - **Node.js** y **npm**.
-- Una instancia de **PostgreSQL** y su cadena de conexión.
+- Una instancia de **PostgreSQL** — por ejemplo, mediante **Neon Console** — y su cadena de conexión.
 - Una cuenta de **Cloudinary** para habilitar la subida de imágenes y avatares.
 
 ### 4.2 Clonar el repositorio
@@ -138,7 +138,8 @@ Para generar las versiones de producción, ejecuta `npm run build` en `backend` 
 Crea `backend/.env`:
 
 ```env
-DATABASE_URL="postgresql://USUARIO:CONTRASEÑA@HOST:PUERTO/NOMBRE_BASE_DATOS?sslmode=require"
+DATABASE_URL="postgresql://USUARIO:CONTRASEÑA@ep-XXXX-pooler.REGION.aws.neon.tech/neondb?sslmode=require"
+DIRECT_URL="postgresql://USUARIO:CONTRASEÑA@ep-XXXX.REGION.aws.neon.tech/neondb?sslmode=require"
 JWT_SECRET="CLAVE_SECRETA_LARGA_Y_ALEATORIA"
 CLOUDINARY_CLOUD_NAME="NOMBRE_DE_CLOUDINARY"
 CLOUDINARY_API_KEY="API_KEY_DE_CLOUDINARY"
@@ -146,7 +147,8 @@ CLOUDINARY_API_SECRET="API_SECRET_DE_CLOUDINARY"
 PORT=3000
 ```
 
-- `DATABASE_URL`: conexión a PostgreSQL.
+- `DATABASE_URL`: cadena con pooler de PostgreSQL. En Neon se obtiene como la URL agrupada desde **Dashboard → Connect**.
+- `DIRECT_URL`: cadena directa de PostgreSQL. En Neon se obtiene como la URL directa desde **Dashboard → Connect**.
 - `JWT_SECRET`: clave usada para firmar y validar los tokens.
 - `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY` y `CLOUDINARY_API_SECRET`: credenciales necesarias para subir imágenes.
 - `PORT`: puerto del servidor; es opcional en local y Render proporciona uno al desplegar.
@@ -200,7 +202,7 @@ La aplicación cuenta con configuración de despliegue para Vercel y Render:
 - **Frontend:** [https://chatretro-app.vercel.app](https://chatretro-app.vercel.app)
 - **Backend:** [https://chatretro-backend.onrender.com](https://chatretro-backend.onrender.com)
 - **Estado del backend:** [https://chatretro-backend.onrender.com/health](https://chatretro-backend.onrender.com/health)
-- **Base de datos:** Aiven (PostgreSQL gestionado)
+- **Base de datos:** Neon (PostgreSQL gestionado)
 - **Imágenes:** Cloudinary
 
 El funcionamiento de la demo depende de que el backend, la base de datos y las credenciales de Cloudinary estén disponibles.
