@@ -4292,7 +4292,7 @@
   background: #07130f;
   border: 2px solid #47752d;
   border-radius: 4px;
-  font-family: 'Courier New', monospace;
+  font-family: var(--font), sans-serif;
 }
 
 .rs-sala-page[data-tema="90s_navidad"] .rs-sala-input::placeholder {
@@ -4648,6 +4648,10 @@
   }
 }
 
+.rs-sala-page .rs-header:has(.rs-search-dropdown) {
+  z-index: 70;
+}
+
 .rs-sala-page .rs-sala-users__empty,
 .rs-sala-page .rs-sala-empty {
   color: #c6ceda;
@@ -4666,6 +4670,11 @@
 .rs-sala-page .rs-sala-auth-banner__text span {
   color: #c4ccd8;
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.75);
+}
+
+.rs-sala-page .rs-sala-topbar__user-label,
+.rs-sala-page .rs-sala-input-hint {
+  color: #d8dee9;
 }
 
 @media (max-width: 1024px) {
