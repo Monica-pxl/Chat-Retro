@@ -4022,8 +4022,707 @@
   50% { transform: rotate(-25deg) translateX(12px) scaleY(0.45); }
 }
 
+/* Navidad 90s: noche nevada, luces cálidas y terminal verde retro */
+.rs-sala-page[data-tema="90s_navidad"] {
+  --sala-primary: #a7db45;
+  --sala-secondary: #ffd166;
+  --sala-glow: rgba(167, 219, 69, 0.28);
+  --sala-bg-start:
+    radial-gradient(ellipse at 78% 69%, rgba(224, 161, 52, 0.18), transparent 20%),
+    radial-gradient(ellipse at 48% 78%, rgba(22, 75, 49, 0.7), transparent 48%),
+    linear-gradient(180deg, #061326 0%, #0b1c34 55%, #102a36 100%);
+  --sala-bg-end: #071526;
+  --sala-accent: #a7db45;
+  --sala-border: rgba(121, 177, 52, 0.72);
+  --sala-year-color: #e33b2f;
+  --sala-font: 'Courier New', monospace;
+  --sala-bg-pattern:
+    radial-gradient(circle, rgba(255, 255, 255, 0.8) 0 1px, transparent 1.7px),
+    radial-gradient(circle, rgba(255, 222, 130, 0.9) 0 1px, transparent 1.8px);
+  --sala-panel-bg: rgba(3, 17, 13, 0.94);
+  --sala-panel-border: #548b32;
+  --sala-panel-header-bg: rgba(19, 42, 23, 0.96);
+}
 
+.rs-sala-page[data-tema="90s_navidad"]::before {
+  background-image:
+    radial-gradient(circle at 7% 18%, #fff 0 1px, transparent 1.5px),
+    radial-gradient(circle at 29% 9%, #d7eaff 0 1px, transparent 1.7px),
+    radial-gradient(circle at 53% 24%, #fff 0 1px, transparent 1.5px),
+    radial-gradient(circle at 91% 13%, #ffe7a4 0 1px, transparent 2px),
+    radial-gradient(circle at 82% 28%, #fff 0 1px, transparent 1.5px),
+    radial-gradient(ellipse at 50% 100%, rgba(9, 36, 31, 0.35), transparent 65%);
+  background-size: 100% 100%;
+}
 
+.rs-sala-page[data-tema="90s_navidad"]::after {
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, 0.75) 0 1px, transparent 1.8px),
+    radial-gradient(circle, rgba(255, 209, 102, 0.8) 0 1px, transparent 2px);
+  background-size: 83px 97px, 137px 121px;
+  background-position: 0 0, 0 0;
+  animation: rsNavidadSnowfall 11s linear infinite;
+  opacity: 0.34;
+}
 
+@keyframes rsNavidadSnowfall {
+  to { background-position: 0 97px, 137px 121px; }
+}
 
+@keyframes rsNavidadFlurry {
+  0% { transform: translateY(-12px); opacity: 0; }
+  18% { opacity: 1; }
+  82% { opacity: 0.9; }
+  100% { transform: translateY(105px); opacity: 0; }
+}
 
+.rs-sala-page[data-tema="90s_navidad"] .rs-sala-ambiente {
+  border-color: #6f9b4a;
+  border-radius: 6px;
+  background:
+    radial-gradient(circle at 23% 17%, rgba(255, 209, 102, 0.75) 0 2px, transparent 3px),
+    radial-gradient(circle at 72% 21%, rgba(255, 255, 255, 0.9) 0 1px, transparent 2px),
+    radial-gradient(circle at 87% 35%, rgba(255, 255, 255, 0.85) 0 1px, transparent 2px),
+    linear-gradient(180deg, #08172b 0 76%, #e8f0e5 76.5% 100%);
+  box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.45), 0 0 16px rgba(167, 219, 69, 0.12);
+}
+
+.rs-sala-page[data-tema="90s_navidad"] .rs-sala-ambiente::before {
+  inset: 8% auto 6% 8%;
+  width: 42%;
+  height: 88%;
+  border: 0;
+  border-radius: 0;
+  background: linear-gradient(90deg, #0d4c2b, #24733b 52%, #0c4228);
+  clip-path: polygon(50% 0, 61% 22%, 56% 22%, 72% 43%, 65% 43%, 84% 66%, 61% 66%, 61% 91%, 39% 91%, 39% 66%, 16% 66%, 35% 43%, 28% 43%, 44% 22%, 39% 22%);
+  filter: drop-shadow(0 0 8px rgba(28, 110, 53, 0.42));
+  transform: none;
+  animation: none;
+}
+
+.rs-sala-page[data-tema="90s_navidad"] .rs-sala-ambiente::after {
+  inset: auto 0 0;
+  width: 100%;
+  height: 26%;
+  border: 0;
+  border-radius: 50% 50% 0 0 / 32% 32% 0 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.9), #edf4e9);
+  transform: none;
+  animation: none;
+}
+
+.rs-sala-page[data-tema="90s_navidad"] .rs-sala-ambiente__halo {
+  width: 40%;
+  left: 9%;
+  top: 5%;
+  background: radial-gradient(circle, rgba(255, 196, 74, 0.22), transparent 70%);
+  animation: ambientePulse 3s ease-in-out infinite;
+}
+
+.rs-sala-page[data-tema="90s_navidad"] .rs-sala-ambiente__spiral {
+  display: none;
+}
+
+.rs-sala-page[data-tema="90s_navidad"] .rs-sala-ambiente__core {
+  left: 24%;
+  top: 5%;
+  width: 12px;
+  height: 12px;
+  border-radius: 0;
+  background: #ffd166;
+  clip-path: polygon(50% 0, 62% 36%, 100% 50%, 62% 64%, 50% 100%, 38% 64%, 0 50%, 38% 36%);
+  box-shadow: 0 0 8px #ffd166, 0 0 20px rgba(255, 209, 102, 0.72);
+  animation: ambienteCore 2.2s ease-in-out infinite;
+}
+
+.rs-sala-page[data-tema="90s_navidad"] .rs-sala-ambiente__spark {
+  width: 3px;
+  height: 3px;
+  background: #fff;
+  box-shadow: 0 0 7px rgba(255, 255, 255, 0.95);
+  animation: rsNavidadFlurry 5.2s linear infinite;
+}
+
+.rs-sala-page[data-tema="90s_navidad"] .rs-sala-ambiente__spark--one {
+  left: 51%;
+  top: 8%;
+}
+
+.rs-sala-page[data-tema="90s_navidad"] .rs-sala-ambiente__spark--two {
+  right: 12%;
+  top: 4%;
+  animation-delay: -2.1s;
+}
+
+.rs-sala-page[data-tema="90s_navidad"] .rs-sala-ambiente__spark--three {
+  left: 72%;
+  top: 20%;
+  animation-delay: -3.7s;
+}
+
+.rs-sala-page[data-tema="90s_navidad"] .rs-sala-year {
+  border-bottom-width: 4px;
+}
+
+.rs-sala-page[data-tema="90s_navidad"] .rs-sala-year {
+  min-height: 80px;
+  padding: 1.2rem 2rem 0.8rem;
+  background: rgba(0, 0, 0, 0.6);
+  border-bottom: 4px solid #6d9c3d;
+}
+
+.rs-sala-page[data-tema="90s_navidad"] .rs-sala-year__number {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font-size: 4.5rem;
+  letter-spacing: -3px;
+}
+
+.rs-sala-page[data-tema="90s_navidad"] .rs-sala-year__number::after {
+  content: 'SALA DE CHAT NAVIDEÑA';
+  display: block;
+  margin-top: 0.2rem;
+  color: #a7db45;
+  font-family: 'Inter', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  opacity: 0.9;
+  text-shadow: 0 0 12px rgba(167, 219, 69, 0.42);
+}
+
+.rs-sala-page[data-tema="90s_navidad"] .rs-sala-topbar {
+  background: linear-gradient(180deg, rgba(4, 17, 24, 0.98), rgba(7, 24, 28, 0.96));
+  border-bottom-color: #6d9c3d;
+  box-shadow: 0 3px 18px rgba(0, 0, 0, 0.42);
+}
+
+.rs-sala-page[data-tema="90s_navidad"] .rs-sala-topbar__name,
+.rs-sala-page[data-tema="90s_navidad"] .rs-sala-topbar__users {
+  color: #e8f4d0;
+}
+
+.rs-sala-page[data-tema="90s_navidad"] .rs-sala-year {
+  border-bottom: 2px solid #6d9c3d;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(255, 210, 117, 0.13), transparent 66%),
+    linear-gradient(180deg, rgba(4, 14, 25, 0.9), rgba(4, 19, 21, 0.82));
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.24);
+}
+
+.rs-sala-page[data-tema="90s_navidad"] .rs-sala-year__number {
+  color: #e44232;
+  font-family: Impact, 'Arial Black', sans-serif;
+  font-weight: 900;
+  letter-spacing: 0.015em;
+  opacity: 1;
+  text-shadow:
+    2px 2px 0 #7b1d18,
+    4px 4px 0 rgba(26, 10, 10, 0.9),
+    0 0 22px rgba(227, 59, 47, 0.46);
+}
+
+.rs-sala-page[data-tema="90s_navidad"] .rs-sala-chat {
+  background:
+    radial-gradient(circle at 88% 38%, rgba(255, 204, 88, 0.78) 0 2px, transparent 3px),
+    radial-gradient(circle at 84% 47%, rgba(255, 87, 67, 0.9) 0 2px, transparent 3px),
+    radial-gradient(circle at 92% 52%, rgba(255, 204, 88, 0.86) 0 2px, transparent 3px),
+    radial-gradient(circle at 79% 57%, rgba(255, 87, 67, 0.84) 0 2px, transparent 3px),
+    linear-gradient(165deg, transparent 0 76%, rgba(8, 39, 31, 0.92) 76.3% 84%, transparent 84.3%),
+    linear-gradient(15deg, transparent 0 83%, rgba(9, 44, 34, 0.88) 83.3% 90%, transparent 90.3%),
+    radial-gradient(circle at 20% 28%, rgba(231, 245, 255, 0.76) 0 1px, transparent 1.8px),
+    radial-gradient(circle at 60% 19%, rgba(231, 245, 255, 0.62) 0 1px, transparent 1.8px),
+    linear-gradient(180deg, rgba(7, 20, 39, 0.18), rgba(7, 25, 30, 0.45));
+  background-color: #0a1a2e;
+  background-size: auto, auto, auto, auto, auto, auto, 93px 101px, 131px 117px, auto;
+}
+
+.rs-sala-page[data-tema="90s_navidad"] .rs-sala-users,
+.rs-sala-page[data-tema="90s_navidad"] .rs-sala-navegador {
+  background-color: var(--sala-panel-bg);
+  background-image:
+    linear-gradient(rgba(6, 23, 15, 0.88), rgba(6, 23, 15, 0.88)),
+    radial-gradient(circle at 8px 8px, rgba(167, 219, 69, 0.28) 0 1px, transparent 1.5px);
+  background-size: auto, 16px 16px;
+}
+
+.rs-sala-page[data-tema="90s_navidad"] .rs-sala-users__header,
+.rs-sala-page[data-tema="90s_navidad"] .rs-sala-navegador__header {
+  color: #d3ef9e;
+  background: linear-gradient(180deg, #19371e, #102719);
+  border-bottom-color: #548b32;
+  text-shadow: 0 0 10px rgba(167, 219, 69, 0.24);
+}
+
+.rs-sala-page[data-tema="90s_navidad"] .rs-sala-users__header i,
+.rs-sala-page[data-tema="90s_navidad"] .rs-sala-navegador__header i,
+.rs-sala-page[data-tema="90s_navidad"] .rs-sala-users__name,
+.rs-sala-page[data-tema="90s_navidad"] .rs-sala-navegador__nombre {
+  color: #a7db45;
+}
+
+.rs-sala-page[data-tema="90s_navidad"] .rs-sala-users__item:hover,
+.rs-sala-page[data-tema="90s_navidad"] .rs-sala-navegador__item:hover:not(:disabled) {
+  background: rgba(167, 219, 69, 0.1);
+}
+
+.rs-sala-page[data-tema="90s_navidad"] .rs-sala-messages {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+.rs-sala-page[data-tema="90s_navidad"] .rs-msg__nick {
+  color: #c6e887;
+}
+
+.rs-sala-page[data-tema="90s_navidad"] .rs-msg__bubble {
+  background: rgba(3, 17, 14, 0.8);
+  border: 1px solid rgba(121, 177, 52, 0.22);
+  border-left: 3px solid #548b32;
+  border-radius: 2px;
+}
+
+.rs-sala-page[data-tema="90s_navidad"] .rs-sala-input-area,
+.rs-sala-page[data-tema="90s_navidad"] .rs-sala-auth-banner {
+  background: rgba(3, 15, 12, 0.96);
+  border-top-color: #548b32;
+}
+
+.rs-sala-page[data-tema="90s_navidad"] .rs-sala-input {
+  background: #07130f;
+  border: 2px solid #47752d;
+  border-radius: 4px;
+  font-family: 'Courier New', monospace;
+}
+
+.rs-sala-page[data-tema="90s_navidad"] .rs-sala-input::placeholder {
+  color: #a0c36d;
+}
+
+.rs-sala-page[data-tema="90s_navidad"] .rs-sala-send-btn {
+  background: linear-gradient(180deg, #a4d64c, #5c922d);
+  border: 1px solid #c7ec79;
+  border-radius: 4px;
+  color: #0b1a0b;
+  font-weight: 800;
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.34), 0 0 14px rgba(167, 219, 69, 0.2);
+}
+
+.rs-sala-page[data-tema="90s_navidad"] .rs-sala-send-btn:hover:not(:disabled) {
+  filter: brightness(1.14);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rs-sala-page[data-tema="90s_navidad"]::after,
+  .rs-sala-page[data-tema="90s_navidad"] .rs-sala-ambiente__spark {
+    animation-play-state: paused;
+  }
+}
+
+/* Navidad 2000s: rojo brillante, reflejos dorados y acabado glossy */
+.rs-sala-page[data-tema="2000s_navidad"] {
+  --sala-primary: #ffd166;
+  --sala-secondary: #fff0c2;
+  --sala-glow: rgba(255, 190, 75, 0.4);
+  --sala-bg-start:
+    radial-gradient(ellipse at 76% 65%, rgba(255, 179, 54, 0.2), transparent 22%),
+    radial-gradient(ellipse at 45% 78%, rgba(188, 31, 31, 0.5), transparent 54%),
+    linear-gradient(180deg, #5c090d 0%, #8e1014 52%, #48070c 100%);
+  --sala-bg-end: #48070c;
+  --sala-accent: #ffd166;
+  --sala-border: rgba(255, 190, 75, 0.76);
+  --sala-year-color: #ffe6aa;
+  --sala-font: 'Arial Black', 'Trebuchet MS', sans-serif;
+  --sala-bg-pattern:
+    radial-gradient(circle, rgba(255, 236, 177, 0.9) 0 1px, transparent 1.8px),
+    radial-gradient(circle, rgba(255, 255, 255, 0.78) 0 1px, transparent 1.8px);
+  --sala-panel-bg: rgba(91, 8, 14, 0.95);
+  --sala-panel-border: #efae4c;
+  --sala-panel-header-bg: rgba(150, 25, 23, 0.97);
+}
+
+.rs-sala-page[data-tema="2000s_navidad"]::before {
+  background-image:
+    radial-gradient(circle at 9% 17%, #ffe6a6 0 1px, transparent 2px),
+    radial-gradient(circle at 22% 34%, #fff 0 1px, transparent 1.8px),
+    radial-gradient(circle at 47% 12%, #ffcf70 0 1px, transparent 2px),
+    radial-gradient(circle at 72% 21%, #fff 0 1px, transparent 1.8px),
+    radial-gradient(circle at 93% 34%, #ffe6a6 0 1px, transparent 2px),
+    radial-gradient(ellipse at 50% 100%, rgba(51, 4, 9, 0.48), transparent 66%);
+  background-size: 100% 100%;
+}
+
+.rs-sala-page[data-tema="2000s_navidad"]::after {
+  background-image:
+    radial-gradient(circle, rgba(255, 244, 215, 0.84) 0 1px, transparent 1.8px),
+    radial-gradient(circle, rgba(255, 196, 81, 0.9) 0 1px, transparent 2px);
+  background-size: 91px 107px, 149px 133px;
+  background-position: 0 0, 0 0;
+  animation: rsNavidadSnowfall2000s 9s linear infinite;
+  opacity: 0.4;
+}
+
+@keyframes rsNavidadSnowfall2000s {
+  to { background-position: 0 107px, 149px 133px; }
+}
+
+.rs-sala-page[data-tema="2000s_navidad"] .rs-sala-topbar {
+  background: linear-gradient(180deg, rgba(57, 5, 10, 0.98), rgba(103, 13, 16, 0.97));
+  border-bottom-color: #efae4c;
+  box-shadow: 0 3px 18px rgba(37, 2, 5, 0.55);
+}
+
+.rs-sala-page[data-tema="2000s_navidad"] .rs-sala-topbar__name,
+.rs-sala-page[data-tema="2000s_navidad"] .rs-sala-topbar__users {
+  color: #fff0cf;
+}
+
+.rs-sala-page[data-tema="2000s_navidad"] .rs-sala-year {
+  min-height: 80px;
+  padding: 1.2rem 2rem 0.8rem;
+  background:
+    linear-gradient(110deg, rgba(67, 5, 11, 0.86), rgba(158, 28, 25, 0.76), rgba(67, 5, 11, 0.9));
+  border-bottom: 4px solid #efae4c;
+  box-shadow: 0 5px 18px rgba(37, 2, 5, 0.32);
+}
+
+.rs-sala-page[data-tema="2000s_navidad"] .rs-sala-year__number {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  color: #ffe6aa;
+  font-family: 'Arial Black', 'Trebuchet MS', sans-serif;
+  font-size: 4.5rem;
+  font-weight: 900;
+  letter-spacing: -3px;
+  opacity: 1;
+  text-shadow:
+    1px 1px 0 #b36a2d,
+    3px 3px 0 rgba(71, 13, 12, 0.9),
+    0 0 24px rgba(255, 202, 97, 0.65);
+}
+
+.rs-sala-page[data-tema="2000s_navidad"] .rs-sala-year__number::after {
+  content: 'SALA DE CHAT NAVIDEÑA';
+  display: block;
+  margin-top: 0.2rem;
+  color: #fff1d2;
+  font-family: 'Trebuchet MS', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  opacity: 0.92;
+  text-shadow: 0 1px 5px rgba(255, 196, 81, 0.54);
+}
+
+.rs-sala-page[data-tema="2000s_navidad"] .rs-sala-chat {
+  background:
+    radial-gradient(circle at 89% 31%, rgba(255, 220, 133, 0.9) 0 2px, transparent 3px),
+    radial-gradient(circle at 79% 48%, rgba(255, 249, 224, 0.88) 0 1px, transparent 2px),
+    radial-gradient(circle at 94% 58%, rgba(255, 183, 70, 0.92) 0 2px, transparent 3px),
+    radial-gradient(circle at 18% 24%, rgba(255, 246, 221, 0.78) 0 1px, transparent 2px),
+    linear-gradient(165deg, transparent 0 78%, rgba(87, 11, 15, 0.9) 78.3% 86%, transparent 86.3%),
+    linear-gradient(15deg, transparent 0 85%, rgba(64, 8, 13, 0.9) 85.3% 92%, transparent 92.3%),
+    linear-gradient(180deg, rgba(64, 5, 10, 0.16), rgba(54, 4, 9, 0.5));
+  background-color: #791015;
+}
+
+.rs-sala-page[data-tema="2000s_navidad"] .rs-sala-users,
+.rs-sala-page[data-tema="2000s_navidad"] .rs-sala-navegador {
+  background-color: var(--sala-panel-bg);
+  background-image:
+    linear-gradient(rgba(99, 10, 16, 0.88), rgba(99, 10, 16, 0.88)),
+    radial-gradient(circle at 8px 8px, rgba(255, 209, 102, 0.3) 0 1px, transparent 1.6px);
+  background-size: auto, 17px 17px;
+}
+
+.rs-sala-page[data-tema="2000s_navidad"] .rs-sala-users__header,
+.rs-sala-page[data-tema="2000s_navidad"] .rs-sala-navegador__header {
+  color: #fff0c7;
+  background: linear-gradient(180deg, #a32624, #741015);
+  border-bottom-color: #efae4c;
+  text-shadow: 0 1px 5px rgba(255, 196, 81, 0.32);
+}
+
+.rs-sala-page[data-tema="2000s_navidad"] .rs-sala-users__header i,
+.rs-sala-page[data-tema="2000s_navidad"] .rs-sala-navegador__header i,
+.rs-sala-page[data-tema="2000s_navidad"] .rs-sala-users__name,
+.rs-sala-page[data-tema="2000s_navidad"] .rs-sala-navegador__nombre {
+  color: #ffe3a0;
+}
+
+.rs-sala-page[data-tema="2000s_navidad"] .rs-sala-users__item:hover,
+.rs-sala-page[data-tema="2000s_navidad"] .rs-sala-navegador__item:hover:not(:disabled) {
+  background: rgba(255, 209, 102, 0.12);
+}
+
+.rs-sala-page[data-tema="2000s_navidad"] .rs-sala-messages {
+  text-shadow: 0 1px 2px rgba(45, 2, 5, 0.85);
+}
+
+.rs-sala-page[data-tema="2000s_navidad"] .rs-msg__nick {
+  color: #ffe0a0;
+}
+
+.rs-sala-page[data-tema="2000s_navidad"] .rs-msg__bubble {
+  background: rgba(75, 6, 12, 0.78);
+  border: 1px solid rgba(255, 209, 102, 0.28);
+  border-left: 3px solid #efae4c;
+  border-radius: 4px;
+  color: #fff0cf;
+}
+
+.rs-sala-page[data-tema="2000s_navidad"] .rs-sala-input-area,
+.rs-sala-page[data-tema="2000s_navidad"] .rs-sala-auth-banner {
+  background: linear-gradient(180deg, rgba(119, 17, 20, 0.97), rgba(67, 5, 10, 0.99));
+  border-top-color: #efae4c;
+}
+
+.rs-sala-page[data-tema="2000s_navidad"] .rs-sala-input {
+  background: linear-gradient(180deg, #fff1d6, #f3d9bd);
+  border: 2px solid #f1b85d;
+  border-radius: 5px;
+  color: #641015;
+  font-family: 'Trebuchet MS', sans-serif;
+  box-shadow: inset 0 1px 4px rgba(87, 20, 15, 0.18);
+}
+
+.rs-sala-page[data-tema="2000s_navidad"] .rs-sala-input::placeholder {
+  color: #884b3a;
+}
+
+.rs-sala-page[data-tema="2000s_navidad"] .rs-sala-send-btn {
+  background: linear-gradient(180deg, #e24b36, #a9141c);
+  border: 1px solid #ffd166;
+  border-radius: 5px;
+  color: #fff4d8;
+  font-weight: 800;
+  text-shadow: 0 1px 2px rgba(60, 3, 5, 0.6);
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.34), 0 0 14px rgba(255, 190, 75, 0.24);
+}
+
+.rs-sala-page[data-tema="2000s_navidad"] .rs-sala-send-btn:hover:not(:disabled) {
+  filter: brightness(1.13);
+}
+
+.rs-sala-page[data-tema="2000s_navidad"] .rs-sala-ambiente {
+  border-color: #efae4c;
+  border-radius: 7px;
+  background:
+    radial-gradient(circle at 17% 19%, rgba(255, 241, 199, 0.92) 0 1px, transparent 2px),
+    radial-gradient(circle at 77% 15%, rgba(255, 210, 105, 0.9) 0 2px, transparent 3px),
+    radial-gradient(circle at 89% 37%, rgba(255, 255, 255, 0.92) 0 1px, transparent 2px),
+    linear-gradient(180deg, #4a0911 0 76%, #f1dfca 76.5% 100%);
+  box-shadow: inset 0 0 26px rgba(43, 2, 7, 0.52), 0 0 17px rgba(255, 190, 75, 0.18);
+}
+
+.rs-sala-page[data-tema="2000s_navidad"] .rs-sala-ambiente::before {
+  inset: auto 8% 21% auto;
+  width: 43%;
+  height: 55%;
+  border: 1px solid rgba(255, 231, 173, 0.82);
+  border-radius: 3px;
+  background:
+    linear-gradient(90deg, transparent 43%, #ffe8ad 44% 53%, transparent 54%),
+    linear-gradient(0deg, transparent 42%, #ffe8ad 43% 52%, transparent 53%),
+    linear-gradient(145deg, #ed5540, #9e101b);
+  box-shadow: 0 3px 8px rgba(32, 2, 5, 0.55), inset 0 1px rgba(255, 255, 255, 0.28);
+  transform: none;
+  animation: none;
+}
+
+.rs-sala-page[data-tema="2000s_navidad"] .rs-sala-ambiente::after {
+  inset: auto 0 0;
+  width: 100%;
+  height: 25%;
+  border: 0;
+  border-radius: 50% 50% 0 0 / 32% 32% 0 0;
+  background: linear-gradient(180deg, rgba(255, 250, 235, 0.92), #f1dfca);
+  transform: none;
+  animation: none;
+}
+
+.rs-sala-page[data-tema="2000s_navidad"] .rs-sala-ambiente__halo {
+  width: 58%;
+  left: 18%;
+  top: 4%;
+  background: radial-gradient(circle, rgba(255, 190, 75, 0.25), transparent 70%);
+  animation: ambientePulse 3s ease-in-out infinite;
+}
+
+.rs-sala-page[data-tema="2000s_navidad"] .rs-sala-ambiente__spiral {
+  display: none;
+}
+
+.rs-sala-page[data-tema="2000s_navidad"] .rs-sala-ambiente__core {
+  left: 12%;
+  top: auto;
+  bottom: 10%;
+  z-index: 1;
+  width: 42px;
+  height: 58px;
+  border-radius: 0;
+  background:
+    radial-gradient(circle at 40% 24%, #442923 0 1px, transparent 2px),
+    radial-gradient(circle at 60% 24%, #442923 0 1px, transparent 2px),
+    radial-gradient(circle at 50% 32%, #e87533 0 2px, transparent 3px),
+    radial-gradient(circle at 50% 65%, #605451 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 50% 78%, #605451 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 50% 25%, #fffdf3 0 12px, transparent 12.8px),
+    radial-gradient(ellipse at 50% 70%, #f1eee3 0 18px, transparent 18.8px);
+  box-shadow: none;
+  filter: drop-shadow(0 3px 2px rgba(43, 2, 7, 0.35));
+  animation: none;
+  transform: none;
+}
+
+.rs-sala-page[data-tema="2000s_navidad"] .rs-sala-ambiente__core::before {
+  content: '';
+  position: absolute;
+  top: 3%;
+  left: 18%;
+  width: 27px;
+  height: 12px;
+  border-radius: 8px 8px 2px 2px;
+  background: linear-gradient(180deg, #f05b3d, #a9161c);
+  border-bottom: 3px solid #fff2d6;
+  transform: rotate(-8deg);
+}
+
+.rs-sala-page[data-tema="2000s_navidad"] .rs-sala-ambiente__spark {
+  width: 3px;
+  height: 3px;
+  background: #fff5d8;
+  box-shadow: 0 0 8px #fff5d8;
+  animation: rsNavidadFlurry 5s linear infinite;
+}
+
+.rs-sala-page[data-tema="2000s_navidad"] .rs-sala-ambiente__spark--one {
+  left: 55%;
+  top: 8%;
+}
+
+.rs-sala-page[data-tema="2000s_navidad"] .rs-sala-ambiente__spark--two {
+  right: 12%;
+  top: 6%;
+  animation-delay: -1.8s;
+}
+
+.rs-sala-page[data-tema="2000s_navidad"] .rs-sala-ambiente__spark--three {
+  left: 72%;
+  top: 17%;
+  animation-delay: -3.2s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rs-sala-page[data-tema="2000s_navidad"]::after,
+  .rs-sala-page[data-tema="2000s_navidad"] .rs-sala-ambiente__spark {
+    animation-play-state: paused;
+  }
+}
+
+.rs-sala-page[data-tema="90s_navidad"],
+.rs-sala-page[data-tema="2000s_navidad"] {
+  --sala-bg-start: #060608;
+  --sala-decoration-start: 128px;
+}
+
+.rs-sala-page[data-tema="90s_navidad"]::before,
+.rs-sala-page[data-tema="90s_navidad"]::after,
+.rs-sala-page[data-tema="2000s_navidad"]::before,
+.rs-sala-page[data-tema="2000s_navidad"]::after {
+  clip-path: inset(var(--sala-decoration-start) 0 0);
+}
+
+@media (max-width: 900px) {
+  .rs-sala-page[data-tema="90s_navidad"],
+  .rs-sala-page[data-tema="2000s_navidad"] {
+    --sala-decoration-start: 176px;
+  }
+}
+
+@media (max-width: 600px) {
+  .rs-sala-page[data-tema="90s_navidad"],
+  .rs-sala-page[data-tema="2000s_navidad"] {
+    --sala-decoration-start: 230px;
+  }
+}
+
+.rs-sala-page .rs-sala-users__empty,
+.rs-sala-page .rs-sala-empty {
+  color: #c6ceda;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.75);
+}
+
+.rs-sala-page .rs-sala-empty p {
+  color: #d8dee9;
+}
+
+.rs-sala-page .rs-sala-empty span {
+  color: #bdc7d6;
+}
+
+.rs-sala-page .rs-sala-topbar__desc,
+.rs-sala-page .rs-sala-auth-banner__text span {
+  color: #c4ccd8;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.75);
+}
+
+@media (max-width: 1024px) {
+  .rs-sala-page[data-tema] .rs-sala-year__number {
+    font-size: clamp(3.4rem, 5vw, 4rem) !important;
+    letter-spacing: 0 !important;
+    max-width: 100%;
+    text-shadow: 0 0 0.24em var(--sala-glow), 1px 2px 0 rgba(0, 0, 0, 0.7) !important;
+  }
+
+  .rs-sala-page[data-tema] .rs-sala-year__icon {
+    font-size: clamp(2.5rem, 4vw, 3rem) !important;
+  }
+
+  .rs-sala-page[data-tema] .rs-sala-year__number::after {
+    font-size: 0.85rem !important;
+    letter-spacing: 0.08em !important;
+  }
+}
+
+@media (max-width: 860px) {
+  .rs-sala-page[data-tema] .rs-sala-year {
+    min-height: 64px !important;
+    padding: 0.6rem 1rem 0.45rem !important;
+  }
+
+  .rs-sala-page[data-tema] .rs-sala-year__number {
+    font-size: clamp(2.7rem, 6vw, 3.2rem) !important;
+  }
+
+  .rs-sala-page[data-tema] .rs-sala-year__icon {
+    font-size: clamp(1.9rem, 4vw, 2.4rem) !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .rs-sala-page[data-tema] .rs-sala-year {
+    min-height: 60px !important;
+    padding: 0.45rem 0.8rem 0.35rem !important;
+  }
+
+  .rs-sala-page[data-tema] .rs-sala-year__number {
+    font-size: clamp(2.3rem, 7vw, 2.65rem) !important;
+  }
+
+  .rs-sala-page[data-tema] .rs-sala-year__icon {
+    margin-left: 0.5rem;
+    font-size: clamp(1.5rem, 5vw, 1.9rem) !important;
+  }
+
+  .rs-sala-page[data-tema] .rs-sala-year__number::after {
+    margin-top: 0.1rem !important;
+    font-size: clamp(0.68rem, 2.5vw, 0.78rem) !important;
+    letter-spacing: 0.04em !important;
+  }
+
+  .rs-sala-page[data-tema="1994"] .rs-sala-year__number {
+    text-shadow: 0.08em 0.08em 0 #ffb703, 0.14em 0.14em 0 rgba(0, 0, 0, 0.5) !important;
+  }
+}

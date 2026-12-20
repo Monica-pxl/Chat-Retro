@@ -191,6 +191,25 @@ export default function SalaPage() {
         '/music/2000/2000-fiesta-4.mp3',
       ];
     }
+
+    if (sala.nombre === 'Navidad 90s') {
+      return [
+        '/music/1990/90-navidad-1.mp3',
+        '/music/1990/90-navidad-2.mp3',
+        '/music/1990/90-navidad-3.mp3',
+        '/music/1990/90-navidad-4.mp3',
+      ];
+    }
+
+    if (sala.nombre === 'Navidad 2000s') {
+      return [
+        '/music/2000/2000-navidad-1.mp3',
+        '/music/2000/2000-navidad-2.mp3',
+        '/music/2000/2000-navidad-3.mp3',
+        '/music/2000/2000-navidad-4.mp3',
+        '/music/2000/2000-navidad-5.mp3',
+      ];
+    }
     
     const songsMap: { [key: number]: string[] } = {
       1990: ['/music/1990/1990-1.mp3', '/music/1990/1990-2.mp3'],
@@ -292,9 +311,11 @@ export default function SalaPage() {
     
     console.log('🎵 Playlist cargada:', songs);
     
-    const randomIndex = Math.floor(Math.random() * songs.length);
+    let currentIndex = sala.nombre.startsWith('Navidad ')
+      ? 0
+      : Math.floor(Math.random() * songs.length);
     
-    const audioElement = new Audio(songs[randomIndex]);
+    const audioElement = new Audio(songs[currentIndex]);
     audioElement.loop = false;
     audioElement.volume = 0.3;
 
@@ -316,12 +337,12 @@ export default function SalaPage() {
     }
     
     audioElement.onended = () => {
-      const nextIndex = (randomIndex + 1) % songs.length;
-      audioElement.src = songs[nextIndex];
+      currentIndex = (currentIndex + 1) % songs.length;
+      audioElement.src = songs[currentIndex];
       if (musicOn) {
         audioElement.play().catch(() => {});
       }
-      console.log('🎵 Siguiente canción:', songs[nextIndex]);
+      console.log('🎵 Siguiente canción:', songs[currentIndex]);
     };
     
     setAudio(audioElement);
@@ -721,8 +742,6 @@ export default function SalaPage() {
   let temaCalculado = 'especial';
   let textoBarra = '';
   let esTematica = false;
-  const esNavidad = sala.nombre.toLowerCase().includes('navidad');
-
   if (sala.tipo === 'epoca_estilo' && sala.epoca && sala.tematica) {
     esTematica = true;
     let epoca = sala.epoca.nombre?.toLowerCase().replace(/\s/g, '_') || '';
@@ -1172,17 +1191,15 @@ export default function SalaPage() {
             </button>
           </div>
 
-          {!esNavidad && (
-            <div className="rs-sala-ambiente" aria-hidden="true">
-              <div className="rs-sala-ambiente__halo" />
-              <div className="rs-sala-ambiente__spiral rs-sala-ambiente__spiral--outer" />
-              <div className="rs-sala-ambiente__spiral rs-sala-ambiente__spiral--inner" />
-              <div className="rs-sala-ambiente__core" />
-              <span className="rs-sala-ambiente__spark rs-sala-ambiente__spark--one" />
-              <span className="rs-sala-ambiente__spark rs-sala-ambiente__spark--two" />
-              <span className="rs-sala-ambiente__spark rs-sala-ambiente__spark--three" />
-            </div>
-          )}
+          <div className="rs-sala-ambiente" aria-hidden="true">
+            <div className="rs-sala-ambiente__halo" />
+            <div className="rs-sala-ambiente__spiral rs-sala-ambiente__spiral--outer" />
+            <div className="rs-sala-ambiente__spiral rs-sala-ambiente__spiral--inner" />
+            <div className="rs-sala-ambiente__core" />
+            <span className="rs-sala-ambiente__spark rs-sala-ambiente__spark--one" />
+            <span className="rs-sala-ambiente__spark rs-sala-ambiente__spark--two" />
+            <span className="rs-sala-ambiente__spark rs-sala-ambiente__spark--three" />
+          </div>
 
           <div className="rs-sala-navegador__list">
             {salasFiltradas.length === 0 ? (
